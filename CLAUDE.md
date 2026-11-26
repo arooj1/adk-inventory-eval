@@ -1,5 +1,9 @@
 # adk-inventory-eval — project context
 
+> **Status (Nov 26, 2026): paused.** Arooj felt a simple inventory lookup agent is too simple
+> compared with real-world problems and set the project aside. The Dec 7 / Dec 11 posts no
+> longer depend on it. If resumed, start from "Data findings" below.
+
 Public demo repo by Arooj Qureshi (GitHub: arooj1). It shows why a golden dataset matters
 for agent evaluation, using Google's Agent Development Kit (ADK) and Vertex AI Agent Engine.
 It backs two LinkedIn posts.
@@ -46,3 +50,14 @@ suggestion. Finalise after inspecting `data/inventory_management.db`.
 - Download `inventory_management.db` from Zenodo into `data/` (the build sandbox can't reach
   Zenodo).
 - Confirm GCP project and region with Arooj.
+
+## Data findings (Nov 25, 2026)
+- v1 `.db` checksum matches Zenodo (md5 ee1659898d4e2130cf0ee105099e32ca).
+- All dates run Sep 2023 to Sep 2024; the author's scripts use `DATE('now','-1 year')`, so run
+  today most materials fall back to default demand (1.0/day) and lead time (7 days).
+- `MaterialStocks` has no unrestricted (on-hand) stock column, only side buckets.
+- Goods receipts link to random PO lines: only 1 of 94 receipts matches its PO line's material.
+- v3 (Jul 2026) is the same data exported as OCEL 2.0 event logs; it doesn't fix these.
+- Options considered: adapt (regenerate goods movements consistently) or use as-is without
+  reorder/lead-time tools. Arooj also wanted a harder, more realistic problem; one idea was to
+  make data-quality detection part of the agent's job.
